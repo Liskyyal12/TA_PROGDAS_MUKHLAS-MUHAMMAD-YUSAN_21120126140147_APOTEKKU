@@ -25,9 +25,9 @@ import javax.swing.table.DefaultTableModel;
 // GUI aplikasi memakai Java Swing
 public class Main extends JFrame implements ActionListener {
     private Apotek apotek = new Apotek();
-    private JLabel lblStatus = new JLabel("Siap digunakan.");
+    private JLabel lblStatus = new JLabel("Siap digunakan");
 
-    // Komponen untuk Data src.Obat
+    // Komponen untuk Data Obat
     private DefaultTableModel modelObat;
     private JTable tabelObat;
     private JTextField txtKode = new JTextField();
@@ -262,8 +262,13 @@ public class Main extends JFrame implements ActionListener {
                 JOptionPane.showMessageDialog(this, "Stok tidak boleh negatif.");
                 return;
             }
-            Obat obatBaru = cmbGolongan.getSelectedItem().equals("Bebas")
-                    ? new ObatBebas(kode, nama, stok) : new ObatKeras(kode, nama, stok);
+            String golongan = cmbGolongan.getSelectedItem().toString();
+            Obat obatBaru;
+            if (golongan.equals("Bebas")) {
+                obatBaru = new ObatBebas(kode, nama, stok);
+            } else {
+                obatBaru = new ObatKeras(kode, nama, stok);
+            }
             if (!apotek.tambahObat(obatBaru)) {
                 JOptionPane.showMessageDialog(this, "Kode obat sudah terdaftar.");
                 return;
